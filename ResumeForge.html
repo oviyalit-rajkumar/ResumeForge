@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>ResumeForge</title>
+<style>
+body{font-family:Inter,system-ui;background:#f7fbff;padding:20px;color:#042031}
+.container{max-width:1000px;margin:0 auto}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.btn{padding:8px 10px;border-radius:8px;border:0;background:#7c3aed;color:white;cursor:pointer}
+.editor{display:grid;grid-template-columns:1fr 350px;gap:12px}
+.card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 8px 24px rgba(10,15,30,0.04)}
+.preview{border-left:4px solid #7c3aed;padding-left:12px}
+.small{font-size:13px;color:#6b7280}
+@media(max-width:900px){.editor{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="container">
+  <h1>ResumeForge</h1>
+  <div class="controls">
+    <select id="template"><option value="modern">Modern</option><option value="compact">Compact</option></select>
+    <button class="btn" id="preview">Preview / Print</button>
+  </div>
+
+  <div class="editor">
+    <div class="card">
+      <h3>Edit</h3>
+      <label class="small">Name</label>
+      <input id="name" value="Alex R. Student" style="width:100%;padding:8px;margin-bottom:8px"/>
+      <label class="small">Title</label>
+      <input id="title" value="Frontend Developer" style="width:100%;padding:8px;margin-bottom:8px"/>
+      <label class="small">Summary</label>
+      <textarea id="summary" style="width:100%;height:120px">Passionate about building responsive web apps and prototypes.</textarea>
+      <label class="small" style="margin-top:8px">Skills (comma)</label>
+      <input id="skills" value="HTML,CSS,JavaScript,Git" style="width:100%;padding:8px"/>
+    </div>
+
+    <div class="card preview" id="previewCard"></div>
+  </div>
+</div>
+
+<script>
+function render(){
+  const name=document.getElementById('name').value;
+  const title=document.getElementById('title').value;
+  const summary=document.getElementById('summary').value;
+  const skills=document.getElementById('skills').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const t=document.getElementById('template').value;
+  const html = `<div style="font-family:Inter"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${name}</h2><div style="text-align:right">${title}<br><span class="small">alex@example.com • +91 98765 43210</span></div></div>
+  <p>${summary}</p><h4>Skills</h4><div style="display:flex;gap:6px;flex-wrap:wrap">${skills.map(s=>`<span style="background:#eef2ff;padding:6px;border-radius:6px">${s}</span>`).join('')}</div></div>`;
+  document.getElementById('previewCard').innerHTML = html;
+}
+document.querySelectorAll('#name,#title,#summary,#skills,#template').forEach(el=>el.addEventListener('input', render));
+document.getElementById('preview').addEventListener('click', ()=> {
+  render();
+  const content = document.getElementById('previewCard').innerHTML;
+  const win = window.open('','_blank');
+  win.document.write(`<html><head><title>Resume</title><style>body{font-family:Inter,system-ui;padding:36px;color:#111}</style></head><body>${content}</body></html>`);
+  win.document.close();
+});
+render();
+</script>
+</body></html>
